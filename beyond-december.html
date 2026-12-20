@@ -7,7 +7,7 @@
 <meta name="description" content="Beyond December, the Christmas and New Year 2026–27 e-magazine from Ocean Kalra. Read it online page by page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@400;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--canvas:#f6f8fd;--surface:#fff;--ink:#12172a;--muted:#5a6480;--brand:#3a56d4;--brand-soft:#eaeefc;--action:#f59421;--action-hover:#e5851a;--action-ink:#201400;--line:#e2e7f4;--bar:rgba(255,255,255,.82);--r-card:14px;--r-el:9px;--shadow:0 1px 2px rgba(18,23,42,.06),0 10px 30px -14px rgba(18,23,42,.20);--shadow-lift:0 2px 4px rgba(18,23,42,.08),0 18px 40px -16px rgba(18,23,42,.28);--maxw:1080px;--readw:860px;--bar-h:66px}
 body.dark{--canvas:#0e1424;--surface:#161d33;--ink:#e8ecf7;--muted:#9aa6c4;--brand:#8497ff;--brand-soft:#1d2742;--action:#f5a524;--action-hover:#ffb43f;--line:#263254;--bar:rgba(14,20,36,.78);--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.6);--shadow-lift:0 2px 6px rgba(0,0,0,.5),0 20px 44px -16px rgba(0,0,0,.7)}
@@ -66,30 +66,17 @@ section h2{font-size:clamp(26px,4vw,34px);margin:0 0 8px;color:var(--ink)}
 .post:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:transparent}
 .post h3{font-size:18px;margin:0 0 6px;color:var(--ink)}
 .post p{margin:0;color:var(--muted);font-size:15px}
-.iframe-wrap{width:100%;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f6f2e8}
-.iframe-wrap iframe{width:100%;height:min(88vh,850px);min-height:530px;border:none;display:block}
+.iframe-wrap{max-width:var(--maxw);margin:26px auto;width:100%;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f6f2e8}
+.iframe-wrap iframe{width:100%;height:min(88vh,850px);min-height:460px;border:none;display:block}
 footer{text-align:center;padding:40px 22px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
 footer a{color:var(--brand)}
 @media (max-width:560px){section{padding:40px 22px}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.btn,.topbar,.post{transition:none}}
-/* Edition-specific typography while preserving the site's main navigation */
-.page>header h1,section h2{font-family:'Playfair Display',Georgia,serif}
-.section-eyebrow{font-family:'Dancing Script','Brush Script MT',cursive;letter-spacing:0}
-.page>header p,.page section p{font-family:'Old Standard TT',Georgia,serif}
-.iframe-wrap{box-shadow:none;border:0;background:#f6f2e8}
 
-/* Shimmer restricted to editorial subheadings, leaving navigation untouched. */
-.section-eyebrow,.post h3{
- background:linear-gradient(105deg,#875b21 0%,#b47a27 24%,#e6b955 43%,#956118 61%,#d6a94c 84%,#875b21 100%);
- background-size:240% 100%;background-clip:text;-webkit-background-clip:text;
- -webkit-text-fill-color:transparent;color:#9c6a25;
- animation:editorialGoldShine 4.5s ease-in-out infinite;
-}
-@media(prefers-reduced-motion:reduce){.section-eyebrow,.post h3{animation:none}}
-
-/* Animated golden highlight for editorial subheadings */
-@keyframes editorialGoldShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
-@media(prefers-reduced-motion:reduce){.golden-subhead{animation:none!important}}
+/* Keep the embedded magazine neatly aligned and free of dark gutters. */
+.iframe-wrap{background:#f6f2e8;border-color:#e7dfce;box-shadow:0 7px 22px -15px rgba(24,40,34,.25)}
+.iframe-wrap iframe{width:100%;display:block;background:#f6f2e8}
+@media(max-width:640px){.page{padding-left:12px;padding-right:12px}.iframe-wrap{margin:16px auto;border-radius:10px}.iframe-wrap iframe{height:min(80vh,700px);min-height:420px}section{padding:30px 22px}.btn-row{justify-content:center}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2322341954267310" crossorigin="anonymous"></script>
 </head>
@@ -122,7 +109,7 @@ footer a{color:var(--brand)}
   <a href="indexwriting.html">Writing Hub</a>
   <a href="publications.html" aria-current="page">Digital Publications</a>
   <a href="support.html">Support Program</a>
-  <a href="resources&products.html">Store</a>
+  <a href="resources&amp;products.html">Store</a>
   <a href="Terms of Use.html">Terms of Use</a>
   <a href="privacy-policy.html">Privacy Policy</a>
   <a href="index.html#booking" class="btn btn-primary menu-book">Book a session</a>
@@ -142,10 +129,10 @@ footer a{color:var(--brand)}
 <section class="reveal">
   <p class="section-eyebrow">In this issue</p>
   <h2>Read the full pieces</h2>
-  <p class="section-lead">The magazine includes an original poetry section reserved for forthcoming contributions. Other editorial pages include excerpts. The complete writing lives on the Writing Hub.</p>
+  <p class="section-lead">Explore the original poetry, reflections and article excerpts in this issue. Full articles are available in the Writing Hub.</p>
   <a class="post" href="articles.html"><h3>Articles</h3><p>Signals, Pairing, and the Human Connection · The Diabolical Perception of AI · The Soundgram Feed · Android Automotive OS · Equity, equality and AI</p></a>
-  <div class="post"><h3>Poetry Corner</h3><p>Reserved for original poetry by Ocean Kalra. Poems will appear here when provided.</p></div>
-    <a class="post" href="thought.html"><h3>Thought Diary</h3><p>Brief reflections to pause with.</p></a>
+  <a class="post" href="thought.html"><h3>Thought Diary</h3><p>Brief reflections to pause with.</p></a>
+  <a class="post" href="resources&amp;products.html"><h3>The OK Agent Suite</h3><p>OK’s Research Agent, Morein and Creative Quotient Agent, in the Store.</p></a>
   <a class="post" href="indexwriting.html"><h3>Writing Hub</h3><p>Articles, byte-sized writing and the Thought Diary in one place.</p></a>
 </section>
 </main>

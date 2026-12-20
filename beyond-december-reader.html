@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Beyond December | Ocean Kalra Digital Publications</title>
+<meta content="Beyond December is a Christmas and New Year 2026–27 e-magazine from Ocean Kalra. Readers turn the pages of a flipbook with excerpts on AI, human connection, audio, cars and equity. It moves from evergreen and burgundy Christmas pages to midnight-blue New Year pages. Also called a digital magazine or flipbook." name="claude:search"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Dancing+Script:wght@500;600;700&amp;family=Playfair+Display:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--s1:#1f4638;--s2:#0e211a;--n1:#1a2754;--n2:#070b20;--cream:#f4ecdb;--gold:#d8b765;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--s1:#183a2e;--s2:#08150f;--n1:#141e46;--n2:#04061a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font-family:'Old Standard TT',Georgia,serif;color:var(--cream);background:#f6f2e8;overflow:hidden}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.bg{position:fixed;inset:0;z-index:-1;transition:opacity 1.4s}
+#b1{background:#f6f2e8}
+#b2{background:#f6f2e8;opacity:0}
+body.ny #b2{opacity:0}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;padding:4px 2px;perspective:none}
+#tilt{transition:transform .25s ease-out}
+#book{position:relative;perspective:2400px;transition:transform .9s cubic-bezier(.5,.1,.2,1);filter:drop-shadow(0 8px 15px rgba(24,35,29,.20))}
+.leaf{position:absolute;right:0;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.5,.1,.2,1)}
+#book.single .leaf{width:100%}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.back{transform:rotateY(180deg)}
+.xm{--paper:#f4ecdb;--ink:#26362f;--ac:#7a2432;--gd:#9a7428}
+.ny{--paper:#111a3b;--ink:#e9e4d6;--ac:#d8b765;--gd:#d8b765}
+.pg{--u:calc(var(--pw)/100);position:absolute;inset:0;padding:calc(var(--u)*9) calc(var(--u)*9) calc(var(--u)*11);display:flex;flex-direction:column;gap:calc(var(--u)*2.6);font-size:calc(var(--u)*3.8);line-height:1.5;color:var(--ink);background:var(--paper)}
+.pg.L::after,.pg.R::after{content:"";position:absolute;inset:0;pointer-events:none}
+.pg.L::after{background:linear-gradient(to left,rgba(0,0,0,.2),transparent 13%)}
+.pg.R::after{background:linear-gradient(to right,rgba(0,0,0,.22),transparent 11%)}
+.pg h2{font:700 calc(var(--u)*6.6)/1.1 'Dancing Script','Snell Roundhand','Apple Chancery',cursive;margin:0;color:var(--ac);letter-spacing:-.01em}
+.pg h3{font:700 calc(var(--u)*4.4)/1.2 'Dancing Script','Snell Roundhand','Apple Chancery',cursive;margin:0;color:var(--ac)}
+.pg p{margin:0}
+.run{font-size:calc(var(--u)*3);font-style:italic;color:var(--gd);border-bottom:1px solid currentColor;padding-bottom:calc(var(--u)*1.6);opacity:.9}
+.fo{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*9);bottom:calc(var(--u)*5);display:flex;justify-content:space-between;font-size:calc(var(--u)*2.8);color:var(--gd)}
+.pg blockquote{margin:0;padding-left:calc(var(--u)*4);border-left:calc(var(--u)*.7) solid var(--gd);font:italic 400 calc(var(--u)*4.7)/1.35 'Dancing Script','Snell Roundhand','Apple Chancery',cursive;color:var(--ac)}
+.pg a.rd,.pg a.btn{align-self:flex-start;color:var(--ac);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.pg a.btn{display:inline-block;padding:calc(var(--u)*2) calc(var(--u)*4);border:1px solid var(--gd);border-radius:999px;text-decoration:none;color:var(--ink)}
+.pg a:focus-visible,.pg button:focus-visible,.ctl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sig{font:italic 500 calc(var(--u)*5)/1 'Dancing Script','Snell Roundhand','Apple Chancery',cursive;color:var(--ac);margin-top:auto}
+.toc{display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.toc b{font:700 calc(var(--u)*3.6) 'Dancing Script','Snell Roundhand','Apple Chancery',cursive;color:var(--ac);margin-top:calc(var(--u)*2)}
+.toc button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:calc(var(--u)*3);padding:calc(var(--u)*1.1) 0;border-bottom:1px dotted var(--gd);font-size:calc(var(--u)*3.6)}
+.toc button:hover{color:var(--ac)}
+.toc button:focus-visible{outline:2px solid var(--ac)}
+ul.l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*3)}
+ul.l li small{display:block;color:var(--gd);font-style:italic;font-size:calc(var(--u)*3)}
+.cv{align-items:center;justify-content:center;text-align:center;color:var(--cream);background:radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.6px) 0 0/37px 41px,radial-gradient(circle,rgba(255,255,255,.3) 1px,transparent 1.6px) 17px 20px/53px 47px,radial-gradient(circle at 50% 30%,#2e5e4b,#142e24 75%)}
+.cv::before{content:"";position:absolute;inset:calc(var(--u)*4);border:1px solid var(--gold);pointer-events:none}
+.cv .pub{font-style:italic;color:var(--gold);font-size:calc(var(--u)*3.6)}
+.cv h1{font:700 calc(var(--u)*15)/.95 'Dancing Script','Snell Roundhand','Apple Chancery',cursive;margin:calc(var(--u)*3) 0;letter-spacing:-.02em}
+.cv svg{width:calc(var(--u)*36);height:auto}
+.cv .ed{font:italic 400 calc(var(--u)*5) 'Dancing Script','Snell Roundhand','Apple Chancery',cursive;color:var(--gold)}
+.cv .by{margin-top:calc(var(--u)*8);color:#d9cfb8}
+.tr{justify-content:center;text-align:center;background:linear-gradient(180deg,#244a3b 0%,#1a3350 38%,#0b1230 100%);color:var(--cream)}
+.tr .y1{font:500 calc(var(--u)*17)/1 'Dancing Script','Snell Roundhand','Apple Chancery',cursive;opacity:.5}
+.tr .y2{font:700 calc(var(--u)*17)/1 'Dancing Script','Snell Roundhand','Apple Chancery',cursive;color:var(--gold)}
+.tr .ln{width:calc(var(--u)*14);height:1px;background:var(--gold);margin:calc(var(--u)*5) auto}
+.tr h2{color:var(--cream)}
+.bk{justify-content:center;text-align:center;background:radial-gradient(circle at 50% 30%,#1a2754,#070b20 80%);color:var(--cream)}
+.bk h2{color:var(--gold)}
+.bk svg{width:calc(var(--u)*8);color:var(--gold);align-self:center}
+.ctl{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px 14px;flex-wrap:wrap}
+.ctl button{font:600 15px/1 'Old Standard TT',Georgia,serif;color:#223d35;background:#ffffff;border:1px solid #c1b89f;border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px}
+.ctl button:hover:not(:disabled){background:#e6dec8}
+.ctl button:disabled{opacity:.35;cursor:default}
+#nx.open{background:var(--gold);color:#1a1a1a}
+#lbl{min-width:130px;text-align:center;font-style:italic;color:#314f41;font-size:15px}
+@media (max-width:759px){#fs{display:none}#lbl{min-width:70px}}
+@media (prefers-reduced-motion:reduce){.leaf,#book,#tilt,.bg{transition-duration:.01s}}
+
+.pg .run,.pg h3,.pg .sig,.toc b,.cv .pub,.cv .ed,.pg h2,.cv h1,.tr .y1,.tr .y2{font-family:'Dancing Script','Snell Roundhand','Apple Chancery',cursive;font-style:normal;letter-spacing:0;word-spacing:.05em}
+.pg .run,.pg h3,.toc b,.cv .pub,.cv .ed,.pg .sig{font-weight:600}
+.pg h2,.cv h1,.tr .y1,.tr .y2{font-weight:700}
+.pg h2{font-size:calc(var(--u)*7.6);line-height:1.1}
+.pg .run{font-size:calc(var(--u)*4.8);line-height:1.15}
+.pg h3{font-size:calc(var(--u)*5.8);line-height:1.15}
+.pg .sig{font-size:calc(var(--u)*6.2);line-height:1.25}
+.toc b{font-size:calc(var(--u)*5);margin-top:calc(var(--u)*2.4)}
+.cv .pub{font-size:calc(var(--u)*4.6)}
+.cv .ed{font-size:calc(var(--u)*5.8);line-height:1.2}
+.cv svg{flex-shrink:0}
+.pg blockquote{font:italic 400 calc(var(--u)*4.4)/1.4 'Old Standard TT',Georgia,serif}
+
+/* OK Agent Suite cards: each featured page reserves a dedicated lower band. Cards sit above the fixed closing quote, rather than in the text flow. */
+.agent-feature-page{padding-bottom:calc(var(--u)*43)!important}
+.agent-suite{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*9);bottom:calc(var(--u)*23);margin:0;padding:calc(var(--u)*1.7) calc(var(--u)*2.2);border-left:calc(var(--u)*.8) solid var(--gd);background:rgba(154,116,40,.09);display:flex;flex-direction:column;gap:calc(var(--u)*.45);z-index:1}
+.agent-suite .suite-kicker{font:600 calc(var(--u)*2.5)/1.15 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--gd)}
+.agent-suite strong{font:700 calc(var(--u)*3.45)/1.15 var(--font-titles);color:var(--ac)}
+.agent-suite p{font-size:calc(var(--u)*2.85);line-height:1.22;color:var(--ink)}
+/* Editorial typography: Copperplate-style headers, Playfair titles, Old Standard TT body */
+:root{--font-headers:'Dancing Script','Brush Script MT',cursive;--font-titles:'Playfair Display',Georgia,serif;--font-body:'Old Standard TT',Georgia,serif}
+body,.pg,.pg p,.pg li,.pg a,.pg blockquote,.ctl button,#lbl{font-family:var(--font-body)}
+.pg h2,.cv h1,.tr .y1,.tr .y2{font-family:var(--font-titles);font-style:normal;font-weight:700;letter-spacing:-.025em;word-spacing:normal}
+.cv h1{font-size:calc(var(--u)*11.2);line-height:1.07}
+.pg h2{font-size:calc(var(--u)*6.65);line-height:1.17}
+.tr .y1,.tr .y2{font-size:calc(var(--u)*13)}
+.pg h3,.pg .run,.toc b,.cv .pub,.cv .ed,.pg .sig{font-family:var(--font-headers);font-style:normal;font-weight:600;letter-spacing:0;word-spacing:normal}
+.pg h3{font-size:calc(var(--u)*5.2);line-height:1.25}
+.pg .run{font-size:calc(var(--u)*4.25);line-height:1.35}
+.toc b{font-size:calc(var(--u)*4.5)}
+.cv .pub{font-size:calc(var(--u)*3.4)}
+.cv .ed{font-size:calc(var(--u)*5.2);line-height:1.3}
+.pg .sig{font-size:calc(var(--u)*4.5);line-height:1.35}
+.pg blockquote{font:italic 400 calc(var(--u)*4.4)/1.4 var(--font-body)}
+.poetry-placeholder{margin-top:calc(var(--u)*5)!important;padding:calc(var(--u)*3);border:1px dashed var(--gd);font-style:italic;opacity:.85}
+
+/* Two-page poem layout: restrained spacing keeps the complete poem readable. */
+.snowflake-poem{gap:calc(var(--u)*1.6)}
+.snowflake-poem .poem-byline{font-style:italic;color:var(--gd);font-size:calc(var(--u)*3.5);margin-top:calc(var(--u)*-.5)}
+.snowflake-poem .poem-stanzas{display:flex;flex-direction:column;gap:calc(var(--u)*2.3)}
+.snowflake-poem .poem-stanza{font-size:calc(var(--u)*3.15);line-height:1.34;overflow-wrap:anywhere}
+.snowflake-poem .poem-stanza strong{font-weight:700;color:var(--ac)}
+.snowflake-poem .sig{margin-top:auto}
+
+/* Gold shimmer on “Season” plus visible glitter flecks after it on poem page two only. */
+.snowflake-poem .season-glitter{
+ position:relative;display:inline-block;
+ background:linear-gradient(110deg,#9a7428 0%,#f3d27e 22%,#fff7d6 34%,#b7832f 48%,#f8df9b 62%,#9a7428 78%,#f7e5ad 100%);
+ background-size:220% 100%;background-clip:text;-webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ text-shadow:0 0 5px rgba(226,185,91,.28);
+ animation:seasonGlitter 3.8s ease-in-out infinite;
+}
+@keyframes seasonGlitter{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.snowflake-poem .season-glitter,.snowflake-poem .season-glitter::after{animation:none}}
+
+/* Back cover: golden shimmering seasonal lettering, aligned to the right */
+.bk .season-gold{align-self:flex-end;text-align:right;max-width:96%;margin:0 0 calc(var(--u)*5);font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:calc(var(--u)*7.5);line-height:1.25;color:#f3d18b;background:linear-gradient(105deg,#b47a27 0%,#e5bc60 26%,#fff5c4 46%,#d09a35 63%,#f2d98d 85%,#b47a27 100%);background-size:240% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 11px rgba(249,214,123,.22);animation:seasonShine 4.5s ease-in-out infinite}
+@keyframes seasonShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.bk .season-gold{animation:none}}
+
+/* Gold glimmer on section headers only; main titles and paragraphs remain legible. */
+.pg .run,.pg h3,.toc b,.cv .pub,.cv .ed,.pg .sig{
+ background:linear-gradient(105deg,#83541b 0%,#b57e2b 24%,#f0c76a 42%,#a46c1e 61%,#e5b858 82%,#83541b 100%);
+ background-size:240% 100%;background-clip:text;-webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;color:#9b6c2b;
+ animation:editorialGoldShine 4.5s ease-in-out infinite;
+}
+/* Lighter gold on midnight-blue New Year pages and dark cover sections. */
+.pg.ny .run,.pg.ny h3,.pg.ny .sig,.pg.cv .pub,.pg.cv .ed{
+ background-image:linear-gradient(105deg,#c48c33 0%,#e5bc60 26%,#fff4bd 46%,#d09a35 64%,#f2d98d 85%,#b47a27 100%);
+}
+@media(prefers-reduced-motion:reduce){.pg .run,.pg h3,.toc b,.cv .pub,.cv .ed,.pg .sig{animation:none}}
+
+/* Animated golden highlight for editorial subheadings */
+@keyframes editorialGoldShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.golden-subhead{animation:none!important}}
+
+/* Illustrations woven into pages */
+.pg{isolation:isolate}
+.pg .wm{position:absolute;height:auto;z-index:-1;pointer-events:none;opacity:.11}
+.pg.ny .wm{opacity:.13}
+.pg .spot{position:absolute;right:calc(var(--u)*9);bottom:calc(var(--u)*12);width:calc(var(--u)*32);height:auto;pointer-events:none}
+
+/* Small closing quotations */
+.pg .mq{position:absolute;left:calc(var(--u)*13);right:calc(var(--u)*13);bottom:calc(var(--u)*10.5);margin:0;padding-top:calc(var(--u)*2.4);text-align:center;font-style:italic;font-size:calc(var(--u)*3.4);line-height:1.4;color:var(--gd);border-top:1px solid;border-image:linear-gradient(90deg,transparent,var(--gd),transparent) 1}
+.pg .mq cite{display:block;font-style:normal;font-size:calc(var(--u)*2.6);letter-spacing:.05em;opacity:.85;margin-top:calc(var(--u)*.8)}
+
+/* Agent cards moved to pages without pull quotes. The two-card page uses a clear stacked layout. */
+.agent-feature-page{padding-bottom:calc(var(--u)*51)!important}
+.agent-feature-page .agent-suite{position:relative;left:auto;right:auto;bottom:auto;width:100%;box-sizing:border-box;margin-top:calc(var(--u)*1.2)}
+.agent-feature-page .agent-suite + .agent-suite{margin-top:calc(var(--u)*1.1)}
+
+/* Reserved lower bands keep suite cards clear of all article copy and pull quotes. */
+.agent-feature-page{padding-bottom:calc(var(--u)*43)!important}
+.agent-suite-stack{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*9);bottom:calc(var(--u)*13);display:flex;flex-direction:column;gap:calc(var(--u)*1.1);z-index:2}
+.agent-suite-stack .agent-suite{position:relative;left:auto;right:auto;bottom:auto;width:100%;box-sizing:border-box;margin:0}
+
+
+/* Dedicated OK Agent Suite interstitial page: one quiet, self-contained page between pages 8 and 9. */
+.agent-suite-page{position:relative;gap:calc(var(--u)*2.2)!important;padding-top:calc(var(--u)*8)!important;padding-bottom:calc(var(--u)*10)!important;overflow:hidden}
+.agent-suite-page .suite-watermark{position:absolute;width:78%;height:72%;left:11%;top:18%;opacity:.105;pointer-events:none;z-index:0}
+.agent-suite-page .suite-watermark svg{width:100%;height:100%;display:block}
+.agent-suite-page>*:not(.suite-watermark):not(.fo){position:relative;z-index:1}
+.agent-suite-page .run{margin-bottom:calc(var(--u)*.6)}
+.agent-suite-page h2{font-size:calc(var(--u)*7.2);line-height:1.12}
+.agent-suite-page .suite-intro{font-size:calc(var(--u)*3.35);line-height:1.38;max-width:90%;margin:calc(var(--u)*.8) 0 calc(var(--u)*1.5)}
+.agent-suite-page .suite-cards{display:flex;flex-direction:column;gap:calc(var(--u)*2.1);margin-top:calc(var(--u)*.8)}
+.agent-suite-page .suite-card{display:grid;grid-template-columns:calc(var(--u)*9) 1fr;gap:calc(var(--u)*2.4);align-items:start;padding:calc(var(--u)*2.1) calc(var(--u)*2.4);border:1px solid rgba(216,183,101,.52);border-left:calc(var(--u)*1) solid var(--gd);border-radius:calc(var(--u)*1.1);background:rgba(7,11,32,.78);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.agent-suite-page .suite-number{font:700 calc(var(--u)*4.2)/1 var(--font-titles);color:var(--gd);padding-top:calc(var(--u)*.45)}
+.agent-suite-page .suite-card h3{font:700 calc(var(--u)*4.25)/1.2 var(--font-titles);color:var(--gd);margin:0 0 calc(var(--u)*.8)}
+.agent-suite-page .suite-card p{font-size:calc(var(--u)*3.05);line-height:1.35;color:var(--ink)}
+.agent-suite-page .suite-card small{display:block;margin-top:calc(var(--u)*1);font:italic calc(var(--u)*2.65)/1.2 var(--font-body);color:#cdbb94}
+.agent-suite-page .suite-signoff{margin-top:auto;text-align:center;font:italic calc(var(--u)*3.1)/1.3 var(--font-body);color:var(--gd);padding-top:calc(var(--u)*1.2)}
+
+/* Agent suite split across two pages, plus one-line agent notes */
+.agent-suite-page.roomy .suite-cards{gap:calc(var(--u)*3.6)}
+.agent-suite-page.roomy .suite-card{padding:calc(var(--u)*3) calc(var(--u)*3)}
+.agent-suite-page.roomy .suite-card h3{font-size:calc(var(--u)*4.7)}
+.agent-suite-page.roomy .suite-card p{font-size:calc(var(--u)*3.4);line-height:1.42}
+.agent-suite-page.roomy .suite-card small{font-size:calc(var(--u)*2.9);margin-top:calc(var(--u)*1.6)}
+.agent-suite-page .suite-link{align-self:center;margin-top:calc(var(--u)*2);font-size:calc(var(--u)*3.2);padding:calc(var(--u)*1.8) calc(var(--u)*4.2);color:var(--ink);text-decoration:none}
+.pg .agent-note{display:inline-flex;align-items:center;gap:calc(var(--u)*2);align-self:flex-start;margin-top:calc(var(--u)*2.4);padding:calc(var(--u)*1.1) calc(var(--u)*3.4);border:1px solid var(--gd);border-radius:999px;text-decoration:none;font-size:calc(var(--u)*3.1);line-height:1.25;color:var(--ink);background:rgba(255,255,255,.3)}
+.pg.ny .agent-note{background:rgba(255,255,255,.05)}
+.pg .agent-note svg{flex:0 0 calc(var(--u)*3.4);width:calc(var(--u)*3.4);height:auto;color:var(--gd)}
+.pg .agent-note b{font-family:var(--font-headers);font-weight:600;font-size:1.28em;color:var(--ac)}
+.pg .agent-note.abs{position:absolute;left:calc(var(--u)*9);bottom:calc(var(--u)*12);margin:0;border-radius:calc(var(--u)*3.4);padding:calc(var(--u)*2) calc(var(--u)*3.4)}
+.pg.agent-suite-page{position:absolute!important;inset:0;height:auto}
+
+/* Upload polish: one consistent bullet mark for the three agent callouts. */
+.pg .agent-note,.pg .agent-note.abs{display:inline-flex;align-items:center;justify-content:flex-start;gap:calc(var(--u)*1.8);max-width:calc(100% - var(--u)*18);box-sizing:border-box;vertical-align:middle;line-height:1.32}
+.pg .agent-note .agent-bullet{display:inline-flex;flex:0 0 calc(var(--u)*3.5);width:calc(var(--u)*3.5);height:calc(var(--u)*3.5);align-items:center;justify-content:center;color:var(--gd);background:none!important;-webkit-text-fill-color:currentColor!important;font:700 calc(var(--u)*7)/1 Georgia,serif;animation:none!important}
+.pg .agent-note span:last-child{min-width:0;overflow-wrap:break-word}
+.pg .agent-note.abs{max-width:calc(100% - var(--u)*18)}
+/* Balanced breathing room for dense poetic and editorial layouts. */
+.pg .run{flex-shrink:0}
+.snowflake-poem .poem-stanzas{gap:calc(var(--u)*2.1)}
+.snowflake-poem .poem-stanza{line-height:1.32}
+.agent-suite-page.roomy .suite-cards{gap:calc(var(--u)*2.9)}
+.agent-suite-page.roomy .suite-card{padding:calc(var(--u)*2.65) calc(var(--u)*2.8)}
+.agent-suite-page .suite-card{min-width:0}
+.agent-suite-page .suite-card>div{min-width:0}
+.agent-suite-page .suite-card h3,.agent-suite-page .suite-card p{overflow-wrap:break-word}
+</style>
+</head>
+<body>
+<div class="bg" id="b1"></div><div class="bg" id="b2"></div>
+<main aria-label="Beyond December e-magazine" id="stage"><div id="tilt"><div id="book"></div></div></main>
+<nav aria-label="Magazine controls" class="ctl">
+<button aria-label="Previous page" id="pv">‹ Back</button>
+<span aria-live="polite" id="lbl">Cover</span>
+<button aria-label="Next page" id="nx">Next ›</button>
+<button id="tc">Contents</button>
+ <button id="vw" aria-label="Switch between one-page and two-page view">One page</button>
+<button id="fs">Fullscreen</button>
+</nav>
+<div hidden="" id="src">
+<section class="cv">
+<p class="pub">Ocean Kalra · Digital Publications</p>
+<svg aria-hidden="true" viewbox="0 0 100 100"><circle cx="50" cy="50" fill="none" r="31" stroke="#1d5a40" stroke-width="9"></circle><ellipse cx="78.0" cy="50.0" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(62 78.0 50.0)"></ellipse><ellipse cx="83.3" cy="57.1" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(130 83.3 57.1)"></ellipse><ellipse cx="75.6" cy="61.4" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(86 75.6 61.4)"></ellipse><ellipse cx="77.5" cy="70.0" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(154 77.5 70.0)"></ellipse><ellipse cx="68.7" cy="70.8" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(110 68.7 70.8)"></ellipse><ellipse cx="67.0" cy="79.4" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(178 67.0 79.4)"></ellipse><ellipse cx="58.7" cy="76.6" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(134 58.7 76.6)"></ellipse><ellipse cx="53.6" cy="83.8" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(202 53.6 83.8)"></ellipse><ellipse cx="47.1" cy="77.8" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(158 47.1 77.8)"></ellipse><ellipse cx="39.5" cy="82.3" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(226 39.5 82.3)"></ellipse><ellipse cx="36.0" cy="74.2" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(182 36.0 74.2)"></ellipse><ellipse cx="27.2" cy="75.3" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(250 27.2 75.3)"></ellipse><ellipse cx="27.3" cy="66.5" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(206 27.3 66.5)"></ellipse><ellipse cx="18.9" cy="63.8" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(274 18.9 63.8)"></ellipse><ellipse cx="22.6" cy="55.8" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(230 22.6 55.8)"></ellipse><ellipse cx="16.0" cy="50.0" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(298 16.0 50.0)"></ellipse><ellipse cx="22.6" cy="44.2" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(254 22.6 44.2)"></ellipse><ellipse cx="18.9" cy="36.2" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(322 18.9 36.2)"></ellipse><ellipse cx="27.3" cy="33.5" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(278 27.3 33.5)"></ellipse><ellipse cx="27.2" cy="24.7" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(346 27.2 24.7)"></ellipse><ellipse cx="36.0" cy="25.8" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(302 36.0 25.8)"></ellipse><ellipse cx="39.5" cy="17.7" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(370 39.5 17.7)"></ellipse><ellipse cx="47.1" cy="22.2" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(326 47.1 22.2)"></ellipse><ellipse cx="53.6" cy="16.2" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(394 53.6 16.2)"></ellipse><ellipse cx="58.7" cy="23.4" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(350 58.7 23.4)"></ellipse><ellipse cx="67.0" cy="20.6" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(418 67.0 20.6)"></ellipse><ellipse cx="68.7" cy="29.2" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(374 68.7 29.2)"></ellipse><ellipse cx="77.5" cy="30.0" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(442 77.5 30.0)"></ellipse><ellipse cx="75.6" cy="38.6" fill="#3f9a6e" rx="8.2" ry="3.1" transform="rotate(398 75.6 38.6)"></ellipse><ellipse cx="83.3" cy="42.9" fill="#74c697" rx="8.2" ry="3.1" transform="rotate(466 83.3 42.9)"></ellipse><circle cx="79.9" cy="58.0" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="79.1" cy="57.2" fill="#fff" opacity=".6" r=".7"></circle><circle cx="83.5" cy="59.2" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="82.7" cy="58.4" fill="#fff" opacity=".6" r=".7"></circle><circle cx="81.3" cy="54.6" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="80.5" cy="53.8" fill="#fff" opacity=".6" r=".7"></circle><circle cx="23.2" cy="65.5" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="22.4" cy="64.7" fill="#fff" opacity=".6" r=".7"></circle><circle cx="26.8" cy="66.7" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="26.0" cy="65.9" fill="#fff" opacity=".6" r=".7"></circle><circle cx="24.6" cy="62.1" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="23.8" cy="61.3" fill="#fff" opacity=".6" r=".7"></circle><circle cx="34.5" cy="23.2" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="33.7" cy="22.4" fill="#fff" opacity=".6" r=".7"></circle><circle cx="38.1" cy="24.4" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="37.3" cy="23.6" fill="#fff" opacity=".6" r=".7"></circle><circle cx="35.9" cy="19.8" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="35.1" cy="19.0" fill="#fff" opacity=".6" r=".7"></circle><circle cx="76.8" cy="34.5" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="76.0" cy="33.7" fill="#fff" opacity=".6" r=".7"></circle><circle cx="80.4" cy="35.7" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="79.6" cy="34.9" fill="#fff" opacity=".6" r=".7"></circle><circle cx="78.2" cy="31.1" fill="#d3283c" r="2.6" stroke="#8e1424" stroke-width=".4"></circle><circle cx="77.4" cy="30.3" fill="#fff" opacity=".6" r=".7"></circle><path d="M48 84L41 98L47 94.5L50 99L52 85z" fill="#c8283c" stroke="#8e1424" stroke-linejoin="round" stroke-width=".6"></path><path d="M52 84L59 98L53 94.5L50 99L48 85z" fill="#c8283c" stroke="#8e1424" stroke-linejoin="round" stroke-width=".6"></path><path d="M50 82C38 70 28 80 35 88C41 93 47 87 50 82z" fill="#c8283c" stroke="#8e1424" stroke-width=".6"></path><path d="M50 82C62 70 72 80 65 88C59 93 53 87 50 82z" fill="#c8283c" stroke="#8e1424" stroke-width=".6"></path><circle cx="50" cy="83" fill="#d83a4e" r="3.4" stroke="#8e1424" stroke-width=".6"></circle><polygon fill="#e8c872" points="50.0,37.0 53.2,45.6 62.4,46.0 55.1,51.7 57.6,60.5 50.0,55.4 42.4,60.5 44.9,51.7 37.6,46.0 46.8,45.6" stroke="#b8923f" stroke-linejoin="round" stroke-width=".7"></polygon></svg>
+<h1>Beyond December</h1>
+<p class="ed">Christmas &amp; New Year Edition<br/>2026–27</p>
+<p class="by">Writing on AI, communication<br/>and human potential</p>
+</section>
+<section class="xm">
+<p class="run">Part One · Christmas</p>
+<h2>Editor’s note</h2>
+<p>It’s a jolly Christmas season, and with plenty of warm coffee or tea beside me, I’ve been diving back into the creative pieces I wrote this year. This magazine is a mug of marshmallows: soft, chewy, and full of bytes of my favourite picks.</p>
+<p>Inside, the Christmas pages begin with a Poetry Corner, followed by thoughts on AI and human connection. Then the New Year pages turn toward technology, ethics and society.</p>
+<p>So, hopping on the train of festivities: Merry Christmas and a Happy New Year!</p>
+<p class="sig">Warmly,<br/>Ocean</p>
+<svg aria-hidden="true" class="wm" style="width:calc(var(--u)*60);right:calc(var(--u)*-4);bottom:calc(var(--u)*8)" viewbox="0 0 100 108"><circle cx="50" cy="56" fill="#d8b765" opacity=".14" r="40"></circle><path d="M36 40c-5-7 5-9 0-16M48 42c-5-8 5-10 0-18M60 40c-5-7 5-9 0-16" fill="none" opacity=".7" stroke="#b8923f" stroke-linecap="round" stroke-width="1.8"></path><ellipse cx="50" cy="94" fill="#cdbb94" rx="34" ry="5.5"></ellipse><path d="M72 63h5a10 10 0 0 1 0 22h-6" fill="none" stroke="#7a2432" stroke-linecap="round" stroke-width="5.5"></path><path d="M28 56h44v26a15 15 0 0 1-15 15H43a15 15 0 0 1-15-15z" fill="#7a2432"></path><rect fill="#d8b765" height="3.2" width="44" x="28" y="70"></rect><ellipse cx="50" cy="56" fill="#5a1a26" rx="22" ry="5.5"></ellipse><ellipse cx="50" cy="56" fill="#4a2a1c" rx="19" ry="3.8"></ellipse><rect fill="#fbf4e4" height="10" rx="3.5" stroke="#e4d6b8" stroke-width=".8" transform="rotate(-8 39 53)" width="13" x="33" y="48"></rect><rect fill="#fbf4e4" height="10" rx="3.5" stroke="#e4d6b8" stroke-width=".8" transform="rotate(6 52 50)" width="13" x="46" y="45"></rect><rect fill="#fbf4e4" height="9" rx="3.5" stroke="#e4d6b8" stroke-width=".8" transform="rotate(-4 61 54)" width="12" x="55" y="50"></rect><path d="M8 98c6-9 14-7 19-1-7 4-14 4-19 1zM24 98c4-9 13-9 18-2-6 5-12 5-18 2z" fill="#2f7a58"></path><circle cx="22" cy="97" fill="#c8283c" r="2.4"></circle><circle cx="26" cy="99.5" fill="#c8283c" r="2.4"></circle><circle cx="19" cy="100" fill="#c8283c" r="2.4"></circle><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#d8b765" transform="translate(14 22) scale(1.2)"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#d8b765" transform="translate(86 30) scale(0.9)"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#d8b765" transform="translate(82 80) scale(1.1)"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#d8b765" transform="translate(18 60) scale(0.7)"></path></svg>
+</section>
+<section class="xm">
+<p class="run">Inside this issue</p>
+<h2>Contents</h2>
+<div class="toc">
+<b>Part One · Christmas</b>
+<button data-p="3"><span>This Snowflake Season</span><span>4–5</span></button>
+<button data-p="5"><span>The Christmas Perspective</span><span>6</span></button>
+<button data-p="6"><span>The Writing Corner</span><span>7</span></button>
+<button data-p="7"><span>Thought Diary</span><span>8</span></button>
+<button data-p="8"><span>The OK Agent Suite</span><span>9–10</span></button>
+  <b>Part Two · New Year</b>
+<button data-p="11"><span>Reflections on 2026</span><span>12</span></button>
+<button data-p="12"><span>Technology &amp; Tomorrow</span><span>13</span></button>
+<button data-p="13"><span>Human Potential</span><span>14</span></button>
+<button data-p="14"><span>Looking Forward</span><span>15</span></button>
+
+</div>
+</section>
+<section class="xm poetry-page snowflake-poem">
+<p class="run">This Snowflake Season</p>
+<h2>This Snowflake Season</h2>
+<p class="poem-byline">By Ocean Kalra</p>
+<div class="poem-stanzas">
+<p class="poem-stanza">This snowflake season is the reason<br/>
+<strong>That</strong> reminds me of the delicate beauty garnished with a gentle trait.<br/>
+    How safety in the artificial arena <strong>appears</strong> as a dominant dessert on the copper plate.</p>
+<p class="poem-stanza">Ethical boundaries are constantly questioned,<br/>
+    So new safeguard rails are <strong>developed and then</strong> newly mentioned.</p>
+<p class="poem-stanza">Christening or renaming the same concepts,<br/>
+    But inherently, <strong>these are</strong> not unknown to all subjects and their various aspects.</p>
+<p class="poem-stanza">A playful twinkling serves as a reminder of all the new AI concerns sprinkling,<br/>
+    With a blend of chocolate and vanilla in one hand,<br/>
+    The world around us unfolds as an unpredictable land.</p>
+<p class="poem-stanza">With new developments ranging from audio to visuals,<br/>
+    We are no less <strong>present</strong> in the physical world ourselves, as individuals.</p>
+<p class="poem-stanza">Every moment streamlined as a convenient process<br/>
+    May reduce <strong>our</strong> daily hassles or stresses.</p>
+</div>
+</section>
+<section class="xm poetry-page snowflake-poem">
+<p class="run">This Snowflake <span class="season-glitter">Season</span></p>
+<div class="poem-stanzas">
+<p class="poem-stanza">One question to ponder over now<br/>
+    Is the balance of humanness with advances in AI, the very ‘how’.</p>
+<p class="poem-stanza">One recurring theme throughout the writing is AI as a supplementer,<br/>
+    With you being the main striver,<br/>
+    The one in the car as the driver.</p>
+<p class="poem-stanza"><strong>With</strong> all the creations and discoveries we could achieve,<br/>
+    We can say this is where we thrive with hope and not grieve.</p>
+<p class="poem-stanza">For the unexpected and unknown,<br/>
+    We always await with a joyful tone.</p>
+<p class="poem-stanza">Merry Christmas and a Happy New Year!<br/>
+    May the upcoming year remove the tangling and unknown fear!</p>
+</div>
+<svg aria-label="A snowy night seen through an arched window, with a lit cabin and pine trees" class="spot" role="img" viewbox="0 0 100 108"><path d="M20 100V46a30 30 0 0 1 60 0v54z" fill="#1c2f55"></path><circle cx="62" cy="31" fill="#f3e6b8" r="6"></circle><circle cx="64.6" cy="29" fill="#1c2f55" r="5.2"></circle><circle cx="36" cy="27" fill="#f3e6b8" r=".9"></circle><circle cx="46" cy="38" fill="#f3e6b8" r=".9"></circle><circle cx="30" cy="50" fill="#f3e6b8" r=".9"></circle><circle cx="71" cy="52" fill="#f3e6b8" r=".9"></circle><circle cx="53" cy="22" fill="#f3e6b8" r=".9"></circle><path d="M-4 0H4M-2-3.5 2 3.5M-2 3.5 2-3.5" stroke="#fff" stroke-linecap="round" stroke-width=".9" transform="translate(32 38)"></path><path d="M-4 0H4M-2-3.5 2 3.5M-2 3.5 2-3.5" stroke="#fff" stroke-linecap="round" stroke-width=".9" transform="translate(68 42)"></path><path d="M-4 0H4M-2-3.5 2 3.5M-2 3.5 2-3.5" stroke="#fff" stroke-linecap="round" stroke-width=".9" transform="translate(44 56)"></path><path d="M-4 0H4M-2-3.5 2 3.5M-2 3.5 2-3.5" stroke="#fff" stroke-linecap="round" stroke-width=".9" transform="translate(58 64)"></path><path d="M20 86c12-7 24-6 34-3s18 2 26-2v21H20z" fill="#eef3fa"></path><path d="M33 82l-7 12h4l-6 9h18l-6-9h4z" fill="#14402f"></path><path d="M69 68l-9 15h5l-8 12h24l-8-12h5z" fill="#1d5a40"></path><rect fill="#6b3a2a" height="10" width="14" x="43" y="87"></rect><path d="M41 88l9-8 9 8z" fill="#eef3fa" stroke="#9aa6bd" stroke-width=".6"></path><rect fill="#f4c95d" height="4.5" width="4.5" x="47.5" y="90.5"></rect><path d="M20 100V46a30 30 0 0 1 60 0v54z" fill="none" stroke="#7a2432" stroke-width="3.5"></path><path d="M50 16v84M20 58h60" stroke="#7a2432" stroke-width="2.2"></path><rect fill="#7a2432" height="5" rx="1.5" width="72" x="14" y="100"></rect></svg>
+<a class="agent-note abs" href="https://oceankalra.com/resources&amp;products.html" target="_blank" rel="noopener"><span class="agent-bullet" aria-hidden="true">&bull;</span><span>Imagine more with<br><b>OK’s Creative Quotient Agent</b></span></a>
+</section>
+<section class="xm">
+<p class="run">The Christmas Perspective</p>
+<h2>Signals, pairing and the human connection</h2>
+<p>“I want to send you a file,” she said, and with one tap her phone began searching for her friend’s device. A small, wordless moment, and it made a sunny day feel warmer.</p>
+<p>From that tap, the essay follows how devices pair and how people do: consent, time, interference, and the choice to stay or let go.</p>
+<blockquote>Ours carries more weight, lasts longer, and can be paused or nurtured for the better.</blockquote>
+<a class="rd" href="https://oceankalra.com/articles.html" rel="noopener" target="_blank">Read the full article</a>
+<svg aria-hidden="true" class="wm" style="width:calc(var(--u)*54);left:calc(var(--u)*23);bottom:calc(var(--u)*4);opacity:.08" viewbox="0 0 100 100"><g fill="none" stroke="#7a2432" stroke-linecap="round" stroke-width="2.4"><rect height="44" rx="5" width="24" x="6" y="28"></rect><rect height="44" rx="5" width="24" x="70" y="28"></rect><path d="M14 33h8M78 33h8"></path><path d="M39.7 44.3A8 8 0 0 1 39.7 55.7"></path><path d="M60.3 55.7A8 8 0 0 1 60.3 44.3"></path><path d="M44.6 39.4A15 15 0 0 1 44.6 60.6"></path><path d="M55.4 60.6A15 15 0 0 1 55.4 39.4"></path><path d="M49.6 34.4A22 22 0 0 1 49.6 65.6"></path><path d="M50.4 65.6A22 22 0 0 1 50.4 34.4"></path></g><path d="M50 56C44 51 44 46 47.5 45.5 49 45.2 50 46.5 50 47.5 50 46.5 51 45.2 52.5 45.5 56 46 56 51 50 56Z" fill="#7a2432"></path></svg>
+</section>
+<section class="xm">
+<p class="run">The Writing Corner</p>
+<h2>Is AI evil? Look at the hand, not the tool</h2>
+<p>From deepfakes and hacking at one end to loved ones a click away at the other, AI is easy to condemn as a whole. The essay argues the heart of the matter is how it is used, since the tool has no nature of its own.</p>
+<p>Responsibility and accountability stay with the people who make and use it. Its closing advice is simple: let routine be automated, and keep creation and discovery original.</p>
+<blockquote>Be Human. Be you.</blockquote>
+<a class="rd" href="https://oceankalra.com/articles.html" rel="noopener" target="_blank">Read the full article</a>
+<p class="mq">“Give AI some credit as well, once in a while.”<cite>Ocean Kalra</cite></p>
+</section>
+<section class="xm">
+<p class="run">Thought Diary</p>
+<h2>Pause with these</h2>
+<ul class="l">
+<li>AI enhances human potential, but it cannot extinguish it, only we can.</li>
+<li>Algorithms think; automation acts. One must precede the other.</li>
+<li>AI maps you, and you master its mapping, while ethics draw the line.</li>
+<li>Consider it a replenisher and not a replacement.</li>
+</ul>
+<a class="rd" href="https://oceankalra.com/thought.html" rel="noopener" target="_blank">More from the Thought Diary</a>
+<p class="mq">“Vanishing online isn’t the same as vanishing in AI.”<cite>Ocean Kalra</cite></p>
+</section><section class="ny agent-suite-page roomy">
+<div aria-hidden="true" class="suite-watermark">
+<svg role="presentation" viewbox="0 0 600 600">
+<g fill="none" stroke="#e8c872" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<path d="M300 90 C230 90 180 145 180 210 C125 230 105 285 125 330 C105 390 150 445 210 450 C240 505 350 520 390 455 C455 445 490 390 470 330 C495 270 460 220 420 205 C405 135 360 90 300 90Z" opacity=".7"></path>
+<path d="M300 125V475M205 185L395 415M395 185L205 415M145 300H455M180 230L420 370M420 230L180 370" opacity=".45"></path>
+<path d="M300 90L300 40M180 210L105 165M420 205L495 160M125 330L60 350M470 330L540 350M210 450L160 520M390 455L440 520" opacity=".55"></path>
+</g>
+<g fill="#e8c872">
+<circle cx="300" cy="90" r="11"></circle><circle cx="180" cy="210" r="9"></circle><circle cx="420" cy="205" r="9"></circle>
+<circle cx="125" cy="330" r="9"></circle><circle cx="470" cy="330" r="9"></circle><circle cx="210" cy="450" r="9"></circle><circle cx="390" cy="455" r="9"></circle>
+<circle cx="300" cy="300" r="17"></circle><circle cx="105" cy="165" r="7"></circle><circle cx="495" cy="160" r="7"></circle>
+<circle cx="60" cy="350" r="7"></circle><circle cx="540" cy="350" r="7"></circle><circle cx="160" cy="520" r="7"></circle><circle cx="440" cy="520" r="7"></circle>
+</g>
+<circle cx="300" cy="300" fill="#d8b765" opacity=".12" r="48"></circle>
+<text fill="#e8c872" font-family="Georgia,serif" font-size="42" font-weight="bold" text-anchor="middle" x="300" y="314">OK</text>
+</svg>
+</div>
+<p class="run">A connected set of thinking partners</p>
+<h2>The OK Agent Suite</h2>
+<p class="suite-intro">Three complementary agents. One shared purpose: helping people research, think clearly, plan thoughtfully and create with curiosity.</p>
+<div class="suite-cards">
+<article class="suite-card">
+<span class="suite-number">01</span>
+<div><h3>OK’s Research Agent</h3><p>A research and learning companion for exploring ideas, building understanding and developing professional insight.</p><small>Research · Learning · Insight</small></div>
+</article>
+</div>
+</section>
+<section class="ny agent-suite-page roomy">
+<div aria-hidden="true" class="suite-watermark">
+<svg role="presentation" viewbox="0 0 600 600">
+<g fill="none" stroke="#e8c872" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<path d="M300 90 C230 90 180 145 180 210 C125 230 105 285 125 330 C105 390 150 445 210 450 C240 505 350 520 390 455 C455 445 490 390 470 330 C495 270 460 220 420 205 C405 135 360 90 300 90Z" opacity=".7"></path>
+<path d="M300 125V475M205 185L395 415M395 185L205 415M145 300H455M180 230L420 370M420 230L180 370" opacity=".45"></path>
+<path d="M300 90L300 40M180 210L105 165M420 205L495 160M125 330L60 350M470 330L540 350M210 450L160 520M390 455L440 520" opacity=".55"></path>
+</g>
+<g fill="#e8c872">
+<circle cx="300" cy="90" r="11"></circle><circle cx="180" cy="210" r="9"></circle><circle cx="420" cy="205" r="9"></circle>
+<circle cx="125" cy="330" r="9"></circle><circle cx="470" cy="330" r="9"></circle><circle cx="210" cy="450" r="9"></circle><circle cx="390" cy="455" r="9"></circle>
+<circle cx="300" cy="300" r="17"></circle><circle cx="105" cy="165" r="7"></circle><circle cx="495" cy="160" r="7"></circle>
+<circle cx="60" cy="350" r="7"></circle><circle cx="540" cy="350" r="7"></circle><circle cx="160" cy="520" r="7"></circle><circle cx="440" cy="520" r="7"></circle>
+</g>
+<circle cx="300" cy="300" fill="#d8b765" opacity=".12" r="48"></circle>
+<text fill="#e8c872" font-family="Georgia,serif" font-size="42" font-weight="bold" text-anchor="middle" x="300" y="314">OK</text>
+</svg>
+</div>
+<p class="run">The OK Agent Suite · continued</p>
+<div class="suite-cards">
+<article class="suite-card">
+<span class="suite-number">02</span>
+<div><h3>OK’s Morein</h3><p>A productivity and thinking partner for decision-making and planning, helping turn reflection into a clearer next step.</p><small>Productivity · Decisions · Planning</small></div>
+</article>
+<article class="suite-card">
+<span class="suite-number">03</span>
+<div><h3>OK’s Creative Quotient Agent</h3><p>A partner for imagination, idea generation and creative thinking, supporting exploration while keeping human curiosity and originality at the centre.</p><small>Imagination · Ideas · Creative thinking</small></div>
+</article>
+</div>
+<p class="suite-signoff">Different strengths. A shared human-centred direction.</p>
+<a class="btn suite-link" href="https://oceankalra.com/resources&amp;products.html" target="_blank" rel="noopener">Explore the agents in the Store</a>
+</section>
+<section class="tr">
+<p class="y1">2026</p>
+<div class="ln"></div>
+<p class="y2">2027</p>
+<div class="ln"></div>
+<h2>Part Two · New Year</h2>
+<p>How might technology play out in the era of tomorrow? Through ethics and a societal lens, with a pinch of AI as both the bad guy and the good guy.</p>
+</section>
+<section class="ny">
+<p class="run">Reflections on 2026</p>
+<h2>What the year’s writing kept returning to</h2>
+<ul class="l">
+<li>AI is a tool, and accountability sits with its makers and users.<small>The Diabolical Perception of AI</small></li>
+<li>Fairness needs structure, not slogans.<small>Equity, equality and AI</small></li>
+<li>Software now sits at the centre, even inside cars.<small>Android Automotive OS</small></li>
+<li>Connection takes time, consent and care.<small>Signals, Pairing, and the Human Connection</small></li>
+</ul>
+<a class="agent-note" href="https://oceankalra.com/resources&amp;products.html" target="_blank" rel="noopener"><span class="agent-bullet" aria-hidden="true">&bull;</span><span>Dig deeper with <b>OK’s Research Agent</b></span></a>
+<p class="mq">“Humans in the loop will always be important and necessary.”<cite>Ocean Kalra</cite></p>
+</section>
+<section class="ny">
+<p class="run">Technology &amp; Tomorrow</p>
+<h3>The Soundgram Feed: AI’s impact on audio</h3>
+<p>From stem separation to voice synthesis, captioning and hearing support, AI is now part of audio from studio to smartphone. The risks are impersonation, deepfake audio and copyright, which call for verification and responsible practice.</p>
+<h3>The layer that’s dominating</h3>
+<p>Google’s Android Automotive OS now runs nearly everything in the car except the safety-critical ECUs. Software has become the centre that hardware revolves around, and automakers trade some control for convenience.</p>
+<a class="rd" href="https://oceankalra.com/articles.html" rel="noopener" target="_blank">Read both articles</a>
+<svg aria-hidden="true" class="wm" style="width:calc(var(--u)*58);right:calc(var(--u)*2);bottom:calc(var(--u)*4);opacity:.09" viewbox="0 0 100 100"><g fill="none" stroke="#d8b765" stroke-linecap="round" stroke-width="2.4"><rect height="52" rx="7" width="76" x="12" y="18"></rect><path d="M20.0 41V47"></path><path d="M24.7 38V50"></path><path d="M29.4 34V54"></path><path d="M34.1 29V59"></path><path d="M38.8 35V53"></path><path d="M43.5 39V49"></path><path d="M48.2 32V56"></path><path d="M52.9 27V61"></path><path d="M57.6 33V55"></path><path d="M62.3 38V50"></path><path d="M67.0 36V52"></path><path d="M71.7 31V57"></path><path d="M76.4 37V51"></path><path d="M81.1 40V48"></path><path d="M85.8 42V46"></path><path d="M26 60h48"></path><path d="M14 94a36 16 0 0 1 72 0"></path><circle cx="50" cy="90" r="4"></circle></g></svg>
+</section>
+<section class="ny">
+<p class="run">Human Potential</p>
+<h2>Can AI help close the equity gap?</h2>
+<p>Access to opportunity has never been shaped by merit alone. Networks and social capital count, and they are unevenly shared. The article calls for true structural fairness, built by us, and for interculturalism that goes beyond coexisting.</p>
+<blockquote>AI becomes transformative only when it amplifies human potential in place of human bias.</blockquote>
+<a class="rd" href="https://oceankalra.com/articles.html" rel="noopener" target="_blank">Read the full article</a>
+<svg aria-hidden="true" class="wm" style="width:calc(var(--u)*64);right:calc(var(--u)*-5);bottom:calc(var(--u)*7)" viewbox="0 0 100 108"><circle cx="50" cy="54" fill="#d8b765" opacity=".08" r="40"></circle><path d="M50 22v68M37 92h26" stroke="#d8b765" stroke-linecap="round" stroke-width="3"></path><circle cx="50" cy="20" fill="#e8c872" r="3.2"></circle><path d="M16 34H84" stroke="#d8b765" stroke-linecap="round" stroke-width="2.6"></path><path d="M20 34L9 62M20 34L31 62M80 34L69 62M80 34L91 62" fill="none" stroke="#d8b765" stroke-width="1"></path><path d="M6 62h28a14 9 0 0 1-28 0zM66 62h28a14 9 0 0 1-28 0z" fill="#d8b765"></path><path d="M20 61C10 54 9 46 15 45 18 44.5 20 46.5 20 48 20 46.5 22 44.5 25 45 31 46 30 54 20 61Z" fill="#d8374a"></path><rect fill="#1d2a55" height="14" rx="2" stroke="#e8c872" stroke-width="1.4" width="16" x="72" y="44"></rect><rect fill="#e8c872" height="6" opacity=".7" rx="1" width="8" x="76" y="48"></rect><path d="M75 44v-3M80 44v-3M85 44v-3M75 58v3M80 58v3M85 58v3M72 48h-3M72 52h-3M72 56h-3M88 48h3M88 52h3M88 56h3" stroke="#e8c872" stroke-width="1.2"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#d8b765" transform="translate(14 16) scale(1.2)"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#d8b765" transform="translate(88 18) scale(0.9)"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#d8b765" transform="translate(10 82) scale(0.8)"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#d8b765" transform="translate(90 80) scale(1)"></path></svg>
+<p class="mq">“You matter more than the tools you use.”<cite>Ocean Kalra</cite></p>
+</section>
+
+<section class="ny">
+<p class="run">Looking Forward</p>
+<h2>Into 2027</h2>
+<p>The thread stays the same: use AI to sharpen human judgment, not replace it, and keep the original, curious part of the work for ourselves.</p>
+<h3>Closing note</h3>
+<p>Thank you for reading. Until next time.</p>
+<p class="sig">Ocean Kalra</p>
+<a class="btn" href="https://oceankalra.com/indexwriting.html" rel="noopener" target="_blank">Visit the Writing Hub</a>
+<svg aria-hidden="true" class="wm" style="width:calc(var(--u)*72);right:calc(var(--u)*-6);bottom:calc(var(--u)*6)" viewbox="0 0 100 108"><path d="M56.0 36.0L70.0 36.0" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="73.0" cy="36.0" fill="#e8c872" r="1.1"></circle><path d="M55.4 38.6L68.0 44.7" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="70.7" cy="46.0" fill="#e8c872" r="1.1"></circle><path d="M53.7 40.7L62.5 51.6" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="64.3" cy="54.0" fill="#e8c872" r="1.1"></circle><path d="M51.3 41.8L54.5 55.5" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="55.1" cy="58.4" fill="#e8c872" r="1.1"></circle><path d="M48.7 41.8L45.5 55.5" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="44.9" cy="58.4" fill="#e8c872" r="1.1"></circle><path d="M46.3 40.7L37.5 51.6" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="35.7" cy="54.0" fill="#e8c872" r="1.1"></circle><path d="M44.6 38.6L32.0 44.7" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="29.3" cy="46.0" fill="#e8c872" r="1.1"></circle><path d="M44.0 36.0L30.0 36.0" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="27.0" cy="36.0" fill="#e8c872" r="1.1"></circle><path d="M44.6 33.4L32.0 27.3" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="29.3" cy="26.0" fill="#e8c872" r="1.1"></circle><path d="M46.3 31.3L37.5 20.4" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="35.7" cy="18.0" fill="#e8c872" r="1.1"></circle><path d="M48.7 30.2L45.5 16.5" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="44.9" cy="13.6" fill="#e8c872" r="1.1"></circle><path d="M51.3 30.2L54.5 16.5" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="55.1" cy="13.6" fill="#e8c872" r="1.1"></circle><path d="M53.7 31.3L62.5 20.4" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="64.3" cy="18.0" fill="#e8c872" r="1.1"></circle><path d="M55.4 33.4L68.0 27.3" stroke="#e8c872" stroke-linecap="round" stroke-width="1.4"></path><circle cx="70.7" cy="26.0" fill="#e8c872" r="1.1"></circle><path d="M25.0 58.0L32.0 58.0" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="35.0" cy="58.0" fill="#f3ead0" r="0.8"></circle><path d="M24.4 59.8L30.1 63.9" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="32.5" cy="65.6" fill="#f3ead0" r="0.8"></circle><path d="M22.9 60.9L25.1 67.5" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="26.0" cy="70.4" fill="#f3ead0" r="0.8"></circle><path d="M21.1 60.9L18.9 67.5" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="18.0" cy="70.4" fill="#f3ead0" r="0.8"></circle><path d="M19.6 59.8L13.9 63.9" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="11.5" cy="65.6" fill="#f3ead0" r="0.8"></circle><path d="M19.0 58.0L12.0 58.0" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="9.0" cy="58.0" fill="#f3ead0" r="0.8"></circle><path d="M19.6 56.2L13.9 52.1" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="11.5" cy="50.4" fill="#f3ead0" r="0.8"></circle><path d="M21.1 55.1L18.9 48.5" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="18.0" cy="45.6" fill="#f3ead0" r="0.8"></circle><path d="M22.9 55.1L25.1 48.5" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="26.0" cy="45.6" fill="#f3ead0" r="0.8"></circle><path d="M24.4 56.2L30.1 52.1" stroke="#f3ead0" stroke-linecap="round" stroke-width="1"></path><circle cx="32.5" cy="50.4" fill="#f3ead0" r="0.8"></circle><path d="M82.0 54.0L91.0 54.0" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="94.0" cy="54.0" fill="#f08a96" r="0.9"></circle><path d="M81.4 55.8L88.7 61.1" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="91.1" cy="62.8" fill="#f08a96" r="0.9"></circle><path d="M79.9 56.9L82.7 65.4" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="83.6" cy="68.3" fill="#f08a96" r="0.9"></circle><path d="M78.1 56.9L75.3 65.4" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="74.4" cy="68.3" fill="#f08a96" r="0.9"></circle><path d="M76.6 55.8L69.3 61.1" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="66.9" cy="62.8" fill="#f08a96" r="0.9"></circle><path d="M76.0 54.0L67.0 54.0" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="64.0" cy="54.0" fill="#f08a96" r="0.9"></circle><path d="M76.6 52.2L69.3 46.9" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="66.9" cy="45.2" fill="#f08a96" r="0.9"></circle><path d="M78.1 51.1L75.3 42.6" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="74.4" cy="39.7" fill="#f08a96" r="0.9"></circle><path d="M79.9 51.1L82.7 42.6" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="83.6" cy="39.7" fill="#f08a96" r="0.9"></circle><path d="M81.4 52.2L88.7 46.9" stroke="#f08a96" stroke-linecap="round" stroke-width="1.1"></path><circle cx="91.1" cy="45.2" fill="#f08a96" r="0.9"></circle><circle cx="50" cy="36" fill="#fff4bd" r="2.2"></circle><path d="M88 14a7 7 0 1 0 5 11 5.6 5.6 0 0 1-5-11z" fill="#f3e6b8"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#f3ead0" transform="translate(10 22) scale(0.9)"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#f3ead0" transform="translate(36 78) scale(0.7)"></path><path d="M0-3L.8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8z" fill="#f3ead0" transform="translate(66 76) scale(0.8)"></path><path d="M0 92h100v16H0z" fill="#080d26"></path><path d="M4 92V80h8v12M14 92V72h7v20M24 92V84h9v4h5v4M42 92V76h8v16M54 92V82h6v10M64 92V70h7v22M74 92V80h9v12M86 92V76h8v16" fill="#080d26"></path><g fill="#e8c872"><rect height="1.6" width="1.6" x="16" y="76"></rect><rect height="1.6" width="1.6" x="45" y="80"></rect><rect height="1.6" width="1.6" x="66" y="75"></rect><rect height="1.6" width="1.6" x="77" y="85"></rect><rect height="1.6" width="1.6" x="88" y="82"></rect></g></svg>
+<a class="agent-note" href="https://oceankalra.com/resources&amp;products.html" target="_blank" rel="noopener"><span class="agent-bullet" aria-hidden="true">&bull;</span><span>Plan your 2027 with <b>OK’s Morein</b></span></a>
+</section>
+<section class="bk">
+<p class="season-gold">A Beautiful Season</p>
+<h2>Beyond December</h2>
+<p>Christmas &amp; New Year Edition 2026–27</p>
+<p><a href="https://oceankalra.com" rel="noopener" style="color:#d8b765" target="_blank">oceankalra.com</a></p>
+</section>
+</div>
+<script>
+(function(){
+var src=[].slice.call(document.querySelectorAll('#src>section')),N=src.length,
+book=document.getElementById('book'),tilt=document.getElementById('tilt'),stage=document.getElementById('stage'),
+pv=document.getElementById('pv'),nx=document.getElementById('nx'),lbl=document.getElementById('lbl'),
+single=null,force=null,vwb=document.getElementById('vw'),cur=0,leaves=[],n=0,mx=0,pw=0,iv,zt;
+function clone(i){
+ var d=src[i].cloneNode(true);d.classList.add('pg');
+ if(!single)d.classList.add(i%2?'L':'R');
+ if(i>0&&i<N-1){var f=document.createElement('div');f.className='fo';f.innerHTML='<span>Beyond December</span><span>'+(i+1)+'</span>';d.appendChild(f)}
+ return d}
+function build(pageBefore){
+ clearInterval(iv);
+ book.innerHTML='';leaves=[];cur=Math.min(single?pageBefore:Math.ceil(pageBefore/2),single?N:N/2);
+ book.className=single?'single':'';
+ n=single?N:Math.ceil(N/2);mx=single?N-1:(N%2?n-1:n);
+ for(var k=0;k<n;k++){
+  var l=document.createElement('div');l.className='leaf';
+  var f=document.createElement('div');f.className='face';f.appendChild(clone(single?k:2*k));l.appendChild(f);
+  if(!single){var b=document.createElement('div');b.className='face back';if(2*k+1<N)b.appendChild(clone(2*k+1));else b.classList.add('blank');l.appendChild(b)}
+  book.appendChild(l);leaves.push(l)}
+ settle();render()}
+function size(){
+ var s=force===null?innerWidth<560:force,aH=innerHeight-98;
+ pw=s?Math.min(innerWidth-12,aH*.72):Math.min((innerWidth-12)/2,aH*.72);
+ pw=Math.max(pw,Math.min(160,(innerWidth-12)/(s?1:2)));
+ book.style.setProperty('--pw',pw+'px');
+ book.style.width=(s?pw:pw*2)+'px';book.style.height=(pw/.72)+'px';
+ if(s!==single){var previousPage=single===null?0:(single?cur:Math.max(0,2*cur-1));single=s;build(previousPage)}
+ if(vwb)vwb.textContent=single?'Two pages':'One page'}
+if(vwb)vwb.onclick=function(){force=!single;size()};
+function settle(){leaves.forEach(function(l,k){l.style.zIndex=k<cur?k+1:n-k})}
+function render(){
+ leaves.forEach(function(l,k){var f=k<cur;if(l.classList.contains('flipped')!==f){l.classList.toggle('flipped',f);l.style.zIndex=100}});
+ clearTimeout(zt);zt=setTimeout(settle,950);
+ book.style.transform=single?'none':(cur===0?'translateX(-25%)':cur===n?'translateX(25%)':'none');
+ document.body.classList.toggle('ny',single?cur>=8:cur>=4);
+ var t;
+ if(single)t=(cur+1)+' of '+N;else t=cur===0?'Cover':cur===mx?'Back cover':'Pages '+(2*cur)+'–'+(2*cur+1);
+ lbl.textContent=t;
+ pv.disabled=cur===0;nx.disabled=cur===mx;
+ nx.textContent=cur===0?'Open magazine':'Next ›';nx.classList.toggle('open',cur===0);
+ if(cur!==0)tilt.style.transform='none'}
+function move(t){clearInterval(iv);t=Math.max(0,Math.min(mx,t));
+ iv=setInterval(function(){if(cur===t){clearInterval(iv);return}cur+=cur<t?1:-1;render()},1000)}
+function go(p){move(single?p:Math.ceil(p/2))}
+pv.onclick=function(){move(cur-1)};nx.onclick=function(){move(cur+1)};
+document.getElementById('tc').onclick=function(){go(2)};
+var fs=document.getElementById('fs');
+if(!document.fullscreenEnabled)fs.style.display='none';
+fs.onclick=function(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-p]');if(b){go(+b.dataset.p);return}
+ if(e.target.closest('a,button'))return;
+ if(!e.target.closest('#book'))return;
+ var r=book.getBoundingClientRect();
+ if(single){move(cur+(e.clientX>r.left+r.width/2?1:-1))}
+ else{move(cur+(e.clientX>r.left+r.width/2?1:-1))}});
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight')move(cur+1);else if(e.key==='ArrowLeft')move(cur-1)});
+var sx=null;
+stage.addEventListener('pointerdown',function(e){sx=e.clientX});
+stage.addEventListener('pointerup',function(e){if(sx!==null&&Math.abs(e.clientX-sx)>60)move(cur+(e.clientX<sx?1:-1));sx=null});
+stage.addEventListener('pointermove',function(e){
+ if(single||cur!==0||e.pointerType==='touch')return;
+ var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ tilt.style.transform='perspective(1800px) rotateY('+(x*16)+'deg) rotateX('+(-y*10)+'deg)'});
+stage.addEventListener('pointerleave',function(){tilt.style.transform='none'});
+addEventListener('resize',size);
+size();
+})();
+</script>
+</body>
+</html>
